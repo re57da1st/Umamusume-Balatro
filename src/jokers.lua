@@ -3116,7 +3116,7 @@ SMODS.Joker{ --Transcend for each face card in full deck makes scored face cards
     end
 }
 
-SMODS.Joker{ --Curren Chan scales on glass face cards
+SMODS.Joker{ --Curren Chan scales on glass face cards, on glass face card score gain ? mult, on break lose ?? mult but gain ??? xmult
     key = "curren",
     blueprint_compat = false,
     rarity = 1,
