@@ -1,3 +1,4 @@
+---@diagnostic disable: lowercase-global
 --Color Definitions
 G.C.UMA = {
     RED = HEX("FF0000"),
@@ -450,10 +451,13 @@ end
 ---@return table stats {Name, #1st, #2nd, #3rd, #total}
 function uma_get_data(horse)
     local name = G.P_CENTERS[horse].key
-    local r1 = G.P_CENTERS[horse].config.extra.race.r1
-    local r2 = G.P_CENTERS[horse].config.extra.race.r2
-    local r3 = G.P_CENTERS[horse].config.extra.race.r3
-    local rt = G.P_CENTERS[horse].config.extra.race.rt
+    local r1, r2, r3, rt = 0, 0, 0, 0
+    if G.P_CENTERS[horse].config.extra and G.P_CENTERS[horse].config.extra.race then
+        r1 = G.P_CENTERS[horse].config.extra.race.r1
+        r2 = G.P_CENTERS[horse].config.extra.race.r2
+        r3 = G.P_CENTERS[horse].config.extra.race.r3
+        rt = G.P_CENTERS[horse].config.extra.race.rt
+    end
     return {name, r1, r2, r3, rt}
 end
 
