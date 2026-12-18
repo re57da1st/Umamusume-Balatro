@@ -2820,7 +2820,14 @@ SMODS.Joker{ --Red Desire
                 end
             end
         end
-    end
+    end,
+
+    remove_from_deck = function(self, card, from_debuff)
+    for _, v in ipairs(G.playing_cards) do SMODS.recalc_debuff(v) end
+    end,
+    add_to_deck = function(self, card, from_debuff)
+    for _, v in ipairs(G.playing_cards) do SMODS.recalc_debuff(v) end
+end
 }
 
 SMODS.Joker{ --Super Creek
@@ -3067,7 +3074,7 @@ SMODS.Joker{ --Mihono Bourbon rounds 2 da nearest wtv
     end
 }
 
-SMODS.Joker{ --Transcend for each face card in full deck makes scored face cards have x/52 chance to become glass
+SMODS.Joker{ --Transcend for each face card in full deck makes scored face cards have x/52 chance to become glass (maybe unhardcode the 52 to js be deck size)
     key = "transcend",
     blueprint_compat = false,
     rarity = 1,
@@ -3102,7 +3109,7 @@ SMODS.Joker{ --Transcend for each face card in full deck makes scored face cards
         if context.before then
             card.ability.extra.total_face = Uma_rank_tally(12, nil, 1) + Uma_rank_tally(11, nil, 1) + Uma_rank_tally(13, nil, 1)
             for _, v in ipairs(context.scoring_hand) do
-                if SMODS.pseudorandom_probability(card, 'transcend', card.ability.extra.total_face, card.ability.extra.deck) and v:is_face() then
+                if SMODS.pseudorandom_probability(card, 'transcend', card.ability.extra.total_face, card.ability.extra.deck) and (v:get_id() == 11 or v:get_id() == 13 or v:get_id() == 12)  then
                     if not next(SMODS.get_enhancements(v) or {}) then
                         v:set_ability('m_glass', nil, true)
                     end
@@ -3148,7 +3155,9 @@ SMODS.Joker{ --Curren Chan scales on glass face cards, on glass face card score 
     end,
 
     calculate = function(self, card, context)
-        return nil
+        if context.before then
+            
+        end
     end,
 
     in_pool = function(self, args)
