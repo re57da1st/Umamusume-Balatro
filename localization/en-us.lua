@@ -437,7 +437,9 @@ return {
             j_uma_transcend = {
                 name = "Transcend",
                 text = {
-                    "stuff"
+                    "Every {C:attention}Jack{}, {C:attention}Queen{}, and {C:attention}King{}",
+                    "scored has an {C:green}X in 52{}",
+                    "chance to become glass."
                 },
             },
 
@@ -455,8 +457,8 @@ return {
                 name = "Red Desire",
                 text = {
                     "{C:attention}Prevents{} card debuffs",
-                    "Copies cards that are",
-                    "Destroyed {C:attention}#1#{} times"
+                    "Creates {C:attention}#1#{} copies of a",
+                    "card when it is destroyed"
                 },
             },
 
@@ -1221,6 +1223,16 @@ return {
                 name = "Placings:",
                 text = {
                     "No Race Record"
+                }
+            },
+
+            uma_X_in_52 = {
+                name = "{C:green}X in 52{}:",
+                text = {
+                    "{C:green}X{} is the total number",
+                    "of {C:attention}Jacks{}, {C:attention}Queens{}, and",
+                    "{C:attention}Kings{} in your deck.",
+                    "{C:inactive}(currently {C:green}#1# in #2#{C:inactive})"
                 }
             },
 

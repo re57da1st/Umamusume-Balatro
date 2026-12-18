@@ -3074,11 +3074,11 @@ SMODS.Joker{ --Mihono Bourbon rounds 2 da nearest wtv
     end
 }
 
-SMODS.Joker{ --Transcend for each face card in full deck makes scored face cards have x/52 chance to become glass (maybe unhardcode the 52 to js be deck size)
+SMODS.Joker{ --Transcend for each face card in full deck makes scored face cards have x/52 chance to become glass
     key = "transcend",
     blueprint_compat = false,
-    rarity = 1,
-    cost = 3,
+    rarity = 2,
+    cost = 6,
     pos = { x = 0, y = 5 },
     atlas = 'j_umas',
     config = { extra = { total_face = 0, deck = 52, race = {
@@ -3089,6 +3089,14 @@ SMODS.Joker{ --Transcend for each face card in full deck makes scored face cards
     } } },
 
     loc_vars = function(self, info_queue, card)
+        local numerator, denominator = SMODS.get_probability_vars(card, card.ability.extra.total_face, card.ability.extra.deck, 'transcend')
+        info_queue[#info_queue+1] = {
+            set = "Other",
+            key = "uma_X_in_52",
+            vars = {
+                numerator, denominator
+            }
+        }
         if G.GAME.show_placings then
             info_queue[#info_queue+1] = {
                 set = "Other",
@@ -3104,12 +3112,12 @@ SMODS.Joker{ --Transcend for each face card in full deck makes scored face cards
             nil
         } }
     end,
-    
+
     calculate = function(self, card, context)
         if context.before then
             card.ability.extra.total_face = Uma_rank_tally(12, nil, 1) + Uma_rank_tally(11, nil, 1) + Uma_rank_tally(13, nil, 1)
             for _, v in ipairs(context.scoring_hand) do
-                if SMODS.pseudorandom_probability(card, 'transcend', card.ability.extra.total_face, card.ability.extra.deck) and (v:get_id() == 11 or v:get_id() == 13 or v:get_id() == 12)  then
+                if SMODS.pseudorandom_probability(card, 'transcend', card.ability.extra.total_face, card.ability.extra.deck) and v:is_face() then
                     if not next(SMODS.get_enhancements(v) or {}) then
                         v:set_ability('m_glass', nil, true)
                     end
@@ -3122,6 +3130,7 @@ SMODS.Joker{ --Transcend for each face card in full deck makes scored face cards
         return false
     end
 }
+
 
 SMODS.Joker{ --Curren Chan scales on glass face cards, on glass face card score gain ? mult, on break lose ?? mult but gain ??? xmult
     key = "curren",
